@@ -4,18 +4,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Az osztály programjai</title>
+<title>3.b osztály programjai</title>
 
 <style>
-* {
-    box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
     margin: 0;
     padding: 12px;
-    background: #ffffff;
-    color: #333333;
+    background: #fff;
+    color: #333;
     font-family: Arial, sans-serif;
 }
 
@@ -23,13 +21,13 @@ h1 {
     text-align: center;
     font-size: 19px;
     font-weight: 500;
-    margin: 5px 0 5px;
+    margin: 5px 0;
 }
 
 .subtitle {
     text-align: center;
     font-size: 13px;
-    color: #777777;
+    color: #777;
     margin: 0 0 12px;
 }
 
@@ -46,17 +44,66 @@ iframe {
     border: 0;
 }
 
+.subscribe {
+    max-width: 850px;
+    margin: 18px auto;
+    padding: 20px;
+    background: #f5f7fa;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.subscribe h2 {
+    font-size: 19px;
+    font-weight: 500;
+    margin: 0 0 10px;
+}
+
+.subscribe p {
+    font-size: 14px;
+    line-height: 1.5;
+    color: #555;
+}
+
+.subscribe-button {
+    display: inline-block;
+    margin: 12px 0;
+    padding: 13px 22px;
+    background: #1a73e8;
+    color: white;
+    text-decoration: none;
+    border-radius: 7px;
+    font-weight: bold;
+    font-size: 15px;
+}
+
+.subscribe-button:hover {
+    background: #1558b0;
+}
+
+.steps {
+    max-width: 430px;
+    margin: 15px auto;
+    text-align: left;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.note {
+    font-size: 12px !important;
+    color: #777 !important;
+}
+
 @media (max-width: 600px) {
-    body {
-        padding: 5px;
-    }
+    body { padding: 5px; }
 
-    h1 {
-        font-size: 17px;
-    }
+    h1 { font-size: 17px; }
 
-    iframe {
-        height: 480px;
+    iframe { height: 480px; }
+
+    .subscribe {
+        padding: 15px 12px;
+        margin: 12px 0;
     }
 }
 </style>
@@ -64,10 +111,10 @@ iframe {
 
 <body>
 
-<h1>Az osztály programjai</h1>
+<h1>3.b osztály programjai</h1>
 
 <p class="subtitle">
-A naptár folyamatosan frissülni fog.
+Az osztály aktuális programjai – a naptár folyamatosan frissül.
 </p>
 
 <div class="calendar">
@@ -76,6 +123,39 @@ src="https://calendar.google.com/calendar/embed?src=e7546392be9d2abe86635d2c3eac
 scrolling="no">
 </iframe>
 </div>
+
+<section class="subscribe">
+
+<h2>Szeretnéd a saját naptáradban is látni az osztály programjait?</h2>
+
+<p>
+Iratkozz fel az osztály programnaptárára, így a fontos eseményeket
+a saját Google Naptáradban is követheted!
+</p>
+
+<a class="subscribe-button"
+href="https://calendar.google.com/calendar/u/0?cid=e7546392be9d2abe86635d2c3eaca8e9ac52d6f920d2443850bbd4c32b16d494%40group.calendar.google.com"
+target="_blank"
+rel="noopener">
+📅 Hozzáadás a Google Naptárhoz
+</a>
+
+<div class="steps">
+<strong>Hogyan iratkozhatsz fel?</strong>
+<ol>
+<li>Kattints a fenti gombra!</li>
+<li>Jelentkezz be a Google-fiókodba, ha szükséges!</li>
+<li>Erősítsd meg a naptár hozzáadását!</li>
+<li>Ezután a saját naptáradban is követheted az osztály programjait.</li>
+</ol>
+</div>
+
+<p class="note">
+A naptárat az osztály tanítója szerkeszti.
+A szülők csak megtekinthetik az eseményeket.
+</p>
+
+</section>
 
 </body>
 </html>
