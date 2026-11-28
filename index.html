@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>3.b osztály programjai</title>
+<title>Az osztály programjai</title>
 
 <style>
 * { box-sizing: border-box; }
@@ -44,6 +44,38 @@ iframe {
     border: 0;
 }
 
+.school-link {
+    max-width: 850px;
+    margin: 18px auto;
+    padding: 16px;
+    background: #f0f5fa;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.school-link h2 {
+    font-size: 18px;
+    font-weight: 500;
+    margin: 0 0 8px;
+}
+
+.school-link p {
+    font-size: 13px;
+    color: #666;
+}
+
+.school-button {
+    display: inline-block;
+    margin-top: 8px;
+    padding: 12px 20px;
+    background: #527b9b;
+    color: white;
+    text-decoration: none;
+    border-radius: 7px;
+    font-weight: bold;
+    font-size: 14px;
+}
+
 .subscribe {
     max-width: 850px;
     margin: 18px auto;
@@ -77,10 +109,6 @@ iframe {
     font-size: 15px;
 }
 
-.subscribe-button:hover {
-    background: #1558b0;
-}
-
 .steps {
     max-width: 430px;
     margin: 15px auto;
@@ -96,11 +124,10 @@ iframe {
 
 @media (max-width: 600px) {
     body { padding: 5px; }
-
     h1 { font-size: 17px; }
-
     iframe { height: 480px; }
 
+    .school-link,
     .subscribe {
         padding: 15px 12px;
         margin: 12px 0;
@@ -123,6 +150,23 @@ src="https://calendar.google.com/calendar/embed?src=e7546392be9d2abe86635d2c3eac
 scrolling="no">
 </iframe>
 </div>
+
+<section class="school-link">
+
+<h2>Iskolai programok</h2>
+
+<p>
+Az iskola közös programnaptára.
+</p>
+
+<a class="school-button"
+href="https://docs.google.com/spreadsheets/d/1qkzrt38n9ThRKJ_3J8yM0hfWPICQHTB3/edit?gid=2132887757#gid=2132887757"
+target="_blank"
+rel="noopener">
+🏫 Iskolai programok megtekintése ↗
+</a>
+
+</section>
 
 <section class="subscribe">
 
