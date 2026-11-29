@@ -19,22 +19,70 @@ body {
 
 h1 {
     text-align: center;
-    font-size: 19px;
+    font-size: 22px;
     font-weight: 500;
-    margin: 5px 0;
+    margin: 8px 0;
 }
 
 .subtitle {
     text-align: center;
     font-size: 13px;
     color: #777;
-    margin: 0 0 12px;
+    margin: 0 0 22px;
+}
+
+section {
+    max-width: 850px;
+    margin: 22px auto;
+}
+
+h2 {
+    font-size: 19px;
+    font-weight: 500;
+    margin: 0 0 14px;
+}
+
+.news-card {
+    background: #f3f7fb;
+    border-left: 5px solid #527b9b;
+    border-radius: 9px;
+    padding: 15px 18px;
+    margin-bottom: 12px;
+}
+
+.news-date {
+    color: #527b9b;
+    font-size: 13px;
+    font-weight: bold;
+    margin-bottom: 7px;
+}
+
+.news-title {
+    font-size: 17px;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.news-time {
+    font-size: 13px;
+    color: #666;
+    margin-bottom: 8px;
+}
+
+.news-info {
+    font-size: 14px;
+    line-height: 1.6;
+    white-space: pre-wrap;
+}
+
+.loading {
+    color: #777;
+    font-size: 14px;
+    padding: 15px 0;
 }
 
 .calendar {
     width: 100%;
-    max-width: 850px;
-    margin: 0 auto;
 }
 
 iframe {
@@ -44,69 +92,38 @@ iframe {
     border: 0;
 }
 
-.school-link {
-    max-width: 850px;
-    margin: 18px auto;
-    padding: 16px;
-    background: #f0f5fa;
-    border-radius: 12px;
-    text-align: center;
-}
-
-.school-link h2 {
-    font-size: 18px;
-    font-weight: 500;
-    margin: 0 0 8px;
-}
-
-.school-link p {
-    font-size: 13px;
-    color: #666;
-}
-
-.school-button {
-    display: inline-block;
-    margin-top: 8px;
-    padding: 12px 20px;
-    background: #527b9b;
-    color: white;
-    text-decoration: none;
-    border-radius: 7px;
-    font-weight: bold;
-    font-size: 14px;
-}
-
+.school-link,
 .subscribe {
-    max-width: 850px;
-    margin: 18px auto;
     padding: 20px;
     background: #f5f7fa;
     border-radius: 12px;
     text-align: center;
 }
 
-.subscribe h2 {
-    font-size: 19px;
-    font-weight: 500;
-    margin: 0 0 10px;
+.school-button,
+.subscribe-button {
+    display: inline-block;
+    margin: 7px 5px;
+    padding: 12px 20px;
+    color: white;
+    text-decoration: none;
+    border-radius: 7px;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.school-button {
+    background: #527b9b;
+}
+
+.subscribe-button {
+    background: #1a73e8;
 }
 
 .subscribe p {
     font-size: 14px;
     line-height: 1.5;
     color: #555;
-}
-
-.subscribe-button {
-    display: inline-block;
-    margin: 12px 0;
-    padding: 13px 22px;
-    background: #1a73e8;
-    color: white;
-    text-decoration: none;
-    border-radius: 7px;
-    font-weight: bold;
-    font-size: 15px;
 }
 
 .steps {
@@ -123,14 +140,21 @@ iframe {
 }
 
 @media (max-width: 600px) {
-    body { padding: 5px; }
-    h1 { font-size: 17px; }
+    body { padding: 7px; }
+    h1 { font-size: 19px; }
     iframe { height: 480px; }
+
+    .news-card { padding: 13px; }
 
     .school-link,
     .subscribe {
         padding: 15px 12px;
-        margin: 12px 0;
+    }
+
+    .school-button {
+        display: block;
+        margin: 9px auto;
+        max-width: 280px;
     }
 }
 </style>
@@ -141,32 +165,69 @@ iframe {
 <h1>Az osztály programjai</h1>
 
 <p class="subtitle">
-A naptár folyamatosan frissül.
+A naptár és az információk folyamatosan frissülnek.
 </p>
 
-<div class="calendar">
+<!-- AKTUÁLIS INFORMÁCIÓK -->
+
+<section>
+<h2>📢 Aktuális információk</h2>
+
+<div id="news">
+<p class="loading">Az információk betöltése...</p>
+</div>
+</section>
+
+<!-- OSZTÁLYNAPTÁR -->
+
+<section class="calendar">
+<h2>📅 Osztály programnaptára</h2>
+
 <iframe
 src="https://calendar.google.com/calendar/embed?src=e7546392be9d2abe86635d2c3eaca8e9ac52d6f920d2443850bbd4c32b16d494%40group.calendar.google.com&ctz=Europe%2FBudapest&mode=MONTH&showTitle=0&showNav=1&showDate=1&showTabs=0&showCalendars=0&showTz=0"
 scrolling="no">
 </iframe>
-</div>
+</section>
+
+<!-- ISKOLAI PROGRAMOK -->
 
 <section class="school-link">
+<h2>🏫 Iskolai programok</h2>
 
-<h2>Iskolai programok</h2>
-
-<p>
-Az iskola közös programnaptára.
-</p>
+<p>Az iskola közös programnaptára.</p>
 
 <a class="school-button"
 href="https://docs.google.com/spreadsheets/d/1qkzrt38n9ThRKJ_3J8yM0hfWPICQHTB3/edit?gid=2132887757#gid=2132887757"
-target="_blank"
-rel="noopener">
-🏫 Iskolai programok megtekintése ↗
+target="_blank" rel="noopener">
+Iskolai programok megtekintése ↗
+</a>
+</section>
+
+<!-- HASZNOS LINKEK -->
+
+<section class="school-link">
+<h2>🔗 Hasznos linkek</h2>
+
+<a class="school-button"
+href="https://dgyrefisk.tirek.hu/"
+target="_blank" rel="noopener">
+🏫 Iskolánk honlapja ↗
 </a>
 
+<a class="school-button"
+href="https://dgyrefisk.tirek.hu/etlapok/iskola"
+target="_blank" rel="noopener">
+🍽️ Iskolai étlap ↗
+</a>
+
+<a class="school-button"
+href="https://dgyrefisk.e-kreta.hu/Adminisztracio/Login"
+target="_blank" rel="noopener">
+📘 e-Kréta ↗
+</a>
 </section>
+
+<!-- NAPTÁRFELIRATKOZÁS -->
 
 <section class="subscribe">
 
@@ -179,8 +240,7 @@ a saját Google Naptáradban is követheted!
 
 <a class="subscribe-button"
 href="https://calendar.google.com/calendar/u/0?cid=e7546392be9d2abe86635d2c3eaca8e9ac52d6f920d2443850bbd4c32b16d494%40group.calendar.google.com"
-target="_blank"
-rel="noopener">
+target="_blank" rel="noopener">
 📅 Hozzáadás a Google Naptárhoz
 </a>
 
@@ -200,6 +260,91 @@ A szülők csak megtekinthetik az eseményeket.
 </p>
 
 </section>
+
+<!-- GOOGLE TÁBLÁZAT ADATAINAK BETÖLTÉSE -->
+
+<script>
+const sheetUrl =
+"https://docs.google.com/spreadsheets/d/e/2PACX-1vTSAEBC8XibfJgoLFvcjLHv2LQxz-0MS8YiROtcYQATZblexUQd-lK5ErJ148BqKIYiS5z3flQMUY7K/gviz/tq?tqx=out:json&sheet=Munkalap1";
+
+function loadNews() {
+    window.google = window.google || {};
+    window.google.visualization =
+        window.google.visualization || {};
+    window.google.visualization.Query =
+        window.google.visualization.Query || {};
+
+    window.google.visualization.Query.setResponse =
+        function(response) {
+
+        const container = document.getElementById("news");
+        container.innerHTML = "";
+
+        if (!response.table || !response.table.rows) {
+            container.textContent =
+                "Az információk jelenleg nem érhetők el.";
+            return;
+        }
+
+        const rows = response.table.rows;
+
+        rows.slice(1).forEach(row => {
+            const cells = row.c || [];
+
+            const getValue = i => {
+                const cell = cells[i];
+                return cell ? (cell.f ?? cell.v ?? "") : "";
+            };
+
+            const date = getValue(0);
+            const time = getValue(1);
+            const title = getValue(2);
+            const info = getValue(3);
+
+            if (!date && !time && !title && !info) return;
+
+            const card = document.createElement("article");
+            card.className = "news-card";
+
+            const dateEl = document.createElement("div");
+            dateEl.className = "news-date";
+            dateEl.textContent = date;
+
+            const titleEl = document.createElement("div");
+            titleEl.className = "news-title";
+            titleEl.textContent = title;
+
+            const timeEl = document.createElement("div");
+            timeEl.className = "news-time";
+            timeEl.textContent = time ? "🕒 " + time : "";
+
+            const infoEl = document.createElement("div");
+            infoEl.className = "news-info";
+            infoEl.textContent = info;
+
+            card.append(dateEl, titleEl, timeEl, infoEl);
+            container.appendChild(card);
+        });
+
+        if (!container.children.length) {
+            container.textContent =
+                "Jelenleg nincs új információ.";
+        }
+    };
+
+    const script = document.createElement("script");
+    script.src = sheetUrl;
+
+    script.onerror = function() {
+        document.getElementById("news").textContent =
+            "Az információkat most nem sikerült betölteni. Próbáld meg később!";
+    };
+
+    document.body.appendChild(script);
+}
+
+loadNews();
+</script>
 
 </body>
 </html>
