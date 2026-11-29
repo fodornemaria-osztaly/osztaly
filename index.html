@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Az osztály programjai</title>
+<title>Az osztály honlapja</title>
 
 <style>
 * {
@@ -117,6 +117,7 @@ h2 {
     font-size: 14px;
     line-height: 1.6;
     white-space: pre-wrap;
+    overflow-wrap: anywhere;
 }
 
 .loading {
@@ -134,7 +135,7 @@ iframe {
     border: 0;
 }
 
-/* LINKES DOBOZOK */
+/* LINKEK */
 
 .link-section,
 .subscribe {
@@ -240,49 +241,76 @@ footer {
 
 <body>
 
-<h1>Az osztály programjai</h1>
+<h1>Az osztály honlapja</h1>
 
 <p class="subtitle">
 A naptár és az információk folyamatosan frissülnek.
 </p>
 
-<!-- FELSŐ NAVIGÁCIÓ -->
+<!-- FELSŐ MENÜ -->
 
 <nav>
-<a href="#hirek">📢 Aktuális hírek</a>
+<a href="#hirek">📰 Aktuális hírek</a>
+
 <a href="#naptar">📅 Osztály naptára</a>
+
 <a href="#iskolai-programok">🏫 Iskolai programok</a>
-<a href="https://dgyrefisk.tirek.hu/" target="_blank" rel="noopener">🌐 Iskolánk honlapja ↗</a>
-<a href="https://dgyrefisk.tirek.hu/etlapok/iskola" target="_blank" rel="noopener">🍽️ Étlap ↗</a>
-<a href="https://dgyrefisk.e-kreta.hu/Adminisztracio/Login" target="_blank" rel="noopener">📘 e-Kréta ↗</a>
-<a href="http://interaktivtabla.ucoz.hu/" target="_blank" rel="noopener">🎨 Régi interaktív oldal ↗</a>
-<a href="https://marikasuli.github.io/matekjatek/" target="_blank" rel="noopener">🎮 Matek Játék ↗</a>
+
+<a href="https://dgyrefisk.tirek.hu/"
+target="_blank" rel="noopener">
+🌐 Iskolánk honlapja ↗
+</a>
+
+<a href="https://dgyrefisk.tirek.hu/etlapok/iskola"
+target="_blank" rel="noopener">
+🍽️ Étlap ↗
+</a>
+
+<a href="https://dgyrefisk.e-kreta.hu/Adminisztracio/Login"
+target="_blank" rel="noopener">
+📘 e-Kréta ↗
+</a>
+
+<a href="http://interaktivtabla.ucoz.hu/"
+target="_blank" rel="noopener">
+🖥️ Régi interaktív oldal ↗
+</a>
+
+<a href="https://marikasuli.github.io/matekjatek/"
+target="_blank" rel="noopener">
+🎮 Matek játék – fejlesztés alatt ↗
+</a>
 </nav>
 
 <!-- AKTUÁLIS INFORMÁCIÓK -->
 
 <section id="hirek">
-<h2>📢 Aktuális információk</h2>
+
+<h2>📰 Aktuális információk</h2>
 
 <div id="news">
 <p class="loading">Az információk betöltése...</p>
 </div>
+
 </section>
 
 <!-- OSZTÁLYNAPTÁR -->
 
 <section id="naptar">
+
 <h2>📅 Osztály programnaptára</h2>
 
 <iframe
 src="https://calendar.google.com/calendar/embed?src=e7546392be9d2abe86635d2c3eaca8e9ac52d6f920d2443850bbd4c32b16d494%40group.calendar.google.com&ctz=Europe%2FBudapest&mode=MONTH&showTitle=0&showNav=1&showDate=1&showTabs=0&showCalendars=0&showTz=0"
 scrolling="no">
 </iframe>
+
 </section>
 
 <!-- ISKOLAI PROGRAMOK -->
 
 <section id="iskolai-programok" class="link-section">
+
 <h2>🏫 Iskolai programok</h2>
 
 <p>Az iskola közös programnaptára.</p>
@@ -292,6 +320,7 @@ href="https://docs.google.com/spreadsheets/d/1qkzrt38n9ThRKJ_3J8yM0hfWPICQHTB3/e
 target="_blank" rel="noopener">
 Iskolai programok megtekintése ↗
 </a>
+
 </section>
 
 <!-- NAPTÁRFELIRATKOZÁS -->
@@ -312,35 +341,43 @@ target="_blank" rel="noopener">
 </a>
 
 <div class="steps">
+
 <strong>Hogyan iratkozhatsz fel?</strong>
+
 <ol>
 <li>Kattints a fenti gombra!</li>
 <li>Jelentkezz be a Google-fiókodba, ha szükséges!</li>
 <li>Erősítsd meg a naptár hozzáadását!</li>
 <li>Ezután a saját naptáradban is követheted az osztály programjait.</li>
 </ol>
+
 </div>
 
 <p class="note">
 A naptárat az osztály tanítója szerkeszti.
 A szülők csak megtekinthetik az eseményeket.
 </p>
+
 </section>
 
 <footer>
-Az osztály információs oldala
+Az osztály honlapja
 </footer>
 
 <!-- GOOGLE TÁBLÁZAT ADATAINAK BETÖLTÉSE -->
 
 <script>
+
 const sheetUrl =
 "https://docs.google.com/spreadsheets/d/1qrwS_HqohE_7gijUubx63_6dRrPwph_nNkJP0Sy6oT0/gviz/tq?tqx=out:json&sheet=Munkalap1";
 
 function loadNews() {
+
     window.google = window.google || {};
+
     window.google.visualization =
         window.google.visualization || {};
+
     window.google.visualization.Query =
         window.google.visualization.Query || {};
 
@@ -359,6 +396,7 @@ function loadNews() {
         const rows = response.table.rows;
 
         rows.slice(1).forEach(row => {
+
             const cells = row.c || [];
 
             const getValue = i => {
@@ -393,16 +431,20 @@ function loadNews() {
             infoEl.textContent = info;
 
             card.append(dateEl, titleEl, timeEl, infoEl);
+
             container.appendChild(card);
+
         });
 
         if (!container.children.length) {
             container.textContent =
                 "Jelenleg nincs új információ.";
         }
+
     };
 
     const script = document.createElement("script");
+
     script.src = sheetUrl + "&cache=" + Date.now();
 
     script.onerror = function() {
@@ -411,9 +453,11 @@ function loadNews() {
     };
 
     document.body.appendChild(script);
+
 }
 
 loadNews();
+
 </script>
 
 </body>
