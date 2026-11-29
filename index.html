@@ -7,7 +7,14 @@
 <title>Az osztály programjai</title>
 
 <style>
-* { box-sizing: border-box; }
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 85px;
+}
 
 body {
     margin: 0;
@@ -19,21 +26,56 @@ body {
 
 h1 {
     text-align: center;
-    font-size: 22px;
+    font-size: 23px;
     font-weight: 500;
-    margin: 8px 0;
+    margin: 12px 0 6px;
 }
 
 .subtitle {
     text-align: center;
     font-size: 13px;
     color: #777;
-    margin: 0 0 22px;
+    margin: 0 0 18px;
 }
+
+/* FELSŐ MENÜ */
+
+nav {
+    max-width: 1000px;
+    margin: 0 auto 24px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 7px;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: white;
+    padding: 9px 4px;
+}
+
+nav a {
+    display: inline-block;
+    background: #527b9b;
+    color: white;
+    text-decoration: none;
+    padding: 10px 13px;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: bold;
+    text-align: center;
+}
+
+nav a:hover {
+    background: #365b78;
+}
+
+/* OLDALRÉSZEK */
 
 section {
     max-width: 850px;
-    margin: 22px auto;
+    margin: 25px auto;
+    scroll-margin-top: 85px;
 }
 
 h2 {
@@ -41,6 +83,8 @@ h2 {
     font-weight: 500;
     margin: 0 0 14px;
 }
+
+/* HÍREK */
 
 .news-card {
     background: #f3f7fb;
@@ -81,9 +125,7 @@ h2 {
     padding: 15px 0;
 }
 
-.calendar {
-    width: 100%;
-}
+/* NAPTÁR */
 
 iframe {
     display: block;
@@ -92,7 +134,9 @@ iframe {
     border: 0;
 }
 
-.school-link,
+/* LINKES DOBOZOK */
+
+.link-section,
 .subscribe {
     padding: 20px;
     background: #f5f7fa;
@@ -100,7 +144,7 @@ iframe {
     text-align: center;
 }
 
-.school-button,
+.link-button,
 .subscribe-button {
     display: inline-block;
     margin: 7px 5px;
@@ -112,8 +156,12 @@ iframe {
     font-size: 14px;
 }
 
-.school-button {
+.link-button {
     background: #527b9b;
+}
+
+.link-button:hover {
+    background: #365b78;
 }
 
 .subscribe-button {
@@ -139,19 +187,49 @@ iframe {
     color: #777 !important;
 }
 
+footer {
+    text-align: center;
+    color: #999;
+    font-size: 12px;
+    padding: 20px 5px;
+}
+
+/* MOBIL */
+
 @media (max-width: 600px) {
-    body { padding: 7px; }
-    h1 { font-size: 19px; }
-    iframe { height: 480px; }
+    body {
+        padding: 6px;
+    }
 
-    .news-card { padding: 13px; }
+    h1 {
+        font-size: 20px;
+    }
 
-    .school-link,
+    nav {
+        gap: 5px;
+        padding: 7px 2px;
+    }
+
+    nav a {
+        flex: 1 1 30%;
+        padding: 10px 5px;
+        font-size: 12px;
+    }
+
+    iframe {
+        height: 480px;
+    }
+
+    .news-card {
+        padding: 13px;
+    }
+
+    .link-section,
     .subscribe {
         padding: 15px 12px;
     }
 
-    .school-button {
+    .link-button {
         display: block;
         margin: 9px auto;
         max-width: 280px;
@@ -168,9 +246,22 @@ iframe {
 A naptár és az információk folyamatosan frissülnek.
 </p>
 
+<!-- FELSŐ NAVIGÁCIÓ -->
+
+<nav>
+<a href="#hirek">📢 Aktuális hírek</a>
+<a href="#naptar">📅 Osztály naptára</a>
+<a href="#iskolai-programok">🏫 Iskolai programok</a>
+<a href="https://dgyrefisk.tirek.hu/" target="_blank" rel="noopener">🌐 Iskolánk honlapja ↗</a>
+<a href="https://dgyrefisk.tirek.hu/etlapok/iskola" target="_blank" rel="noopener">🍽️ Étlap ↗</a>
+<a href="https://dgyrefisk.e-kreta.hu/Adminisztracio/Login" target="_blank" rel="noopener">📘 e-Kréta ↗</a>
+<a href="http://interaktivtabla.ucoz.hu/" target="_blank" rel="noopener">🎨 Régi interaktív oldal ↗</a>
+<a href="https://marikasuli.github.io/matekjatek/" target="_blank" rel="noopener">🎮 Matek Játék ↗</a>
+</nav>
+
 <!-- AKTUÁLIS INFORMÁCIÓK -->
 
-<section>
+<section id="hirek">
 <h2>📢 Aktuális információk</h2>
 
 <div id="news">
@@ -180,7 +271,7 @@ A naptár és az információk folyamatosan frissülnek.
 
 <!-- OSZTÁLYNAPTÁR -->
 
-<section class="calendar">
+<section id="naptar">
 <h2>📅 Osztály programnaptára</h2>
 
 <iframe
@@ -191,39 +282,15 @@ scrolling="no">
 
 <!-- ISKOLAI PROGRAMOK -->
 
-<section class="school-link">
+<section id="iskolai-programok" class="link-section">
 <h2>🏫 Iskolai programok</h2>
 
 <p>Az iskola közös programnaptára.</p>
 
-<a class="school-button"
+<a class="link-button"
 href="https://docs.google.com/spreadsheets/d/1qkzrt38n9ThRKJ_3J8yM0hfWPICQHTB3/edit?gid=2132887757#gid=2132887757"
 target="_blank" rel="noopener">
 Iskolai programok megtekintése ↗
-</a>
-</section>
-
-<!-- HASZNOS LINKEK -->
-
-<section class="school-link">
-<h2>🔗 Hasznos linkek</h2>
-
-<a class="school-button"
-href="https://dgyrefisk.tirek.hu/"
-target="_blank" rel="noopener">
-🏫 Iskolánk honlapja ↗
-</a>
-
-<a class="school-button"
-href="https://dgyrefisk.tirek.hu/etlapok/iskola"
-target="_blank" rel="noopener">
-🍽️ Iskolai étlap ↗
-</a>
-
-<a class="school-button"
-href="https://dgyrefisk.e-kreta.hu/Adminisztracio/Login"
-target="_blank" rel="noopener">
-📘 e-Kréta ↗
 </a>
 </section>
 
@@ -258,14 +325,17 @@ target="_blank" rel="noopener">
 A naptárat az osztály tanítója szerkeszti.
 A szülők csak megtekinthetik az eseményeket.
 </p>
-
 </section>
+
+<footer>
+Az osztály információs oldala
+</footer>
 
 <!-- GOOGLE TÁBLÁZAT ADATAINAK BETÖLTÉSE -->
 
 <script>
 const sheetUrl =
-"https://docs.google.com/spreadsheets/d/e/2PACX-1vTSAEBC8XibfJgoLFvcjLHv2LQxz-0MS8YiROtcYQATZblexUQd-lK5ErJ148BqKIYiS5z3flQMUY7K/gviz/tq?tqx=out:json&sheet=Munkalap1";
+"https://docs.google.com/spreadsheets/d/1qrwS_HqohE_7gijUubx63_6dRrPwph_nNkJP0Sy6oT0/gviz/tq?tqx=out:json&sheet=Munkalap1";
 
 function loadNews() {
     window.google = window.google || {};
@@ -333,7 +403,7 @@ function loadNews() {
     };
 
     const script = document.createElement("script");
-    script.src = sheetUrl;
+    script.src = sheetUrl + "&cache=" + Date.now();
 
     script.onerror = function() {
         document.getElementById("news").textContent =
