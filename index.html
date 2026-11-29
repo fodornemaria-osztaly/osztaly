@@ -7,9 +7,7 @@
 <title>Az osztály honlapja</title>
 
 <style>
-* {
-    box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 html {
     scroll-behavior: smooth;
@@ -115,9 +113,19 @@ h2 {
 
 .news-info {
     font-size: 14px;
-    line-height: 1.6;
+    line-height: 1.7;
     white-space: pre-wrap;
     overflow-wrap: anywhere;
+}
+
+.news-info a {
+    color: #1769aa;
+    text-decoration: underline;
+    overflow-wrap: anywhere;
+}
+
+.news-info a:hover {
+    color: #0b4779;
 }
 
 .loading {
@@ -198,13 +206,9 @@ footer {
 /* MOBIL */
 
 @media (max-width: 600px) {
-    body {
-        padding: 6px;
-    }
+    body { padding: 6px; }
 
-    h1 {
-        font-size: 20px;
-    }
+    h1 { font-size: 20px; }
 
     nav {
         gap: 5px;
@@ -217,13 +221,9 @@ footer {
         font-size: 12px;
     }
 
-    iframe {
-        height: 480px;
-    }
+    iframe { height: 480px; }
 
-    .news-card {
-        padding: 13px;
-    }
+    .news-card { padding: 13px; }
 
     .link-section,
     .subscribe {
@@ -251,9 +251,7 @@ A naptár és az információk folyamatosan frissülnek.
 
 <nav>
 <a href="#hirek">📰 Aktuális hírek</a>
-
 <a href="#naptar">📅 Osztály naptára</a>
-
 <a href="#iskolai-programok">🏫 Iskolai programok</a>
 
 <a href="https://dgyrefisk.tirek.hu/"
@@ -285,32 +283,27 @@ target="_blank" rel="noopener">
 <!-- AKTUÁLIS INFORMÁCIÓK -->
 
 <section id="hirek">
-
 <h2>📰 Aktuális információk</h2>
 
 <div id="news">
 <p class="loading">Az információk betöltése...</p>
 </div>
-
 </section>
 
 <!-- OSZTÁLYNAPTÁR -->
 
 <section id="naptar">
-
 <h2>📅 Osztály programnaptára</h2>
 
 <iframe
 src="https://calendar.google.com/calendar/embed?src=e7546392be9d2abe86635d2c3eaca8e9ac52d6f920d2443850bbd4c32b16d494%40group.calendar.google.com&ctz=Europe%2FBudapest&mode=MONTH&showTitle=0&showNav=1&showDate=1&showTabs=0&showCalendars=0&showTz=0"
 scrolling="no">
 </iframe>
-
 </section>
 
 <!-- ISKOLAI PROGRAMOK -->
 
 <section id="iskolai-programok" class="link-section">
-
 <h2>🏫 Iskolai programok</h2>
 
 <p>Az iskola közös programnaptára.</p>
@@ -320,7 +313,6 @@ href="https://docs.google.com/spreadsheets/d/1qkzrt38n9ThRKJ_3J8yM0hfWPICQHTB3/e
 target="_blank" rel="noopener">
 Iskolai programok megtekintése ↗
 </a>
-
 </section>
 
 <!-- NAPTÁRFELIRATKOZÁS -->
@@ -341,16 +333,13 @@ target="_blank" rel="noopener">
 </a>
 
 <div class="steps">
-
 <strong>Hogyan iratkozhatsz fel?</strong>
-
 <ol>
 <li>Kattints a fenti gombra!</li>
 <li>Jelentkezz be a Google-fiókodba, ha szükséges!</li>
 <li>Erősítsd meg a naptár hozzáadását!</li>
 <li>Ezután a saját naptáradban is követheted az osztály programjait.</li>
 </ol>
-
 </div>
 
 <p class="note">
@@ -370,6 +359,63 @@ Az osztály honlapja
 
 const sheetUrl =
 "https://docs.google.com/spreadsheets/d/1qrwS_HqohE_7gijUubx63_6dRrPwph_nNkJP0Sy6oT0/gviz/tq?tqx=out:json&sheet=Munkalap1";
+
+/* A SZÖVEGBEN TALÁLHATÓ WEBLINKET KATTINTHATÓVÁ TESZI */
+
+function addLinks(element, text) {
+
+    const parts = String(text).split(/(https?:\/\/[^\s]+)/g);
+
+    parts.forEach(part => {
+
+        if (/^https?:\/\//i.test(part)) {
+
+            let url = part;
+            let ending = "";
+
+            while (/[.,!?;:)]+$/.test(url)) {
+                ending = url.slice(-1) + ending;
+                url = url.slice(0, -1);
+            }
+
+            try {
+                const parsed = new URL(url);
+
+                if (parsed.protocol === "http:" ||
+                    parsed.protocol === "https:") {
+
+                    const link = document.createElement("a");
+                    link.href = parsed.href;
+                    link.target = "_blank";
+                    link.rel = "noopener noreferrer";
+                    link.textContent = url;
+
+                    element.appendChild(link);
+                    element.appendChild(
+                        document.createTextNode(ending)
+                    );
+                } else {
+                    element.appendChild(
+                        document.createTextNode(part)
+                    );
+                }
+
+            } catch (error) {
+                element.appendChild(
+                    document.createTextNode(part)
+                );
+            }
+
+        } else {
+            element.appendChild(
+                document.createTextNode(part)
+            );
+        }
+
+    });
+}
+
+/* HÍREK BETÖLTÉSE */
 
 function loadNews() {
 
@@ -428,10 +474,10 @@ function loadNews() {
 
             const infoEl = document.createElement("div");
             infoEl.className = "news-info";
-            infoEl.textContent = info;
+
+            addLinks(infoEl, info);
 
             card.append(dateEl, titleEl, timeEl, infoEl);
-
             container.appendChild(card);
 
         });
@@ -444,7 +490,6 @@ function loadNews() {
     };
 
     const script = document.createElement("script");
-
     script.src = sheetUrl + "&cache=" + Date.now();
 
     script.onerror = function() {
@@ -453,7 +498,6 @@ function loadNews() {
     };
 
     document.body.appendChild(script);
-
 }
 
 loadNews();
