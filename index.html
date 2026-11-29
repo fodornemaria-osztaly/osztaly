@@ -7,7 +7,9 @@
 <title>Az osztály honlapja</title>
 
 <style>
-* { box-sizing: border-box; }
+* {
+    box-sizing: border-box;
+}
 
 html {
     scroll-behavior: smooth;
@@ -39,7 +41,7 @@ h1 {
 /* FELSŐ MENÜ */
 
 nav {
-    max-width: 1000px;
+    max-width: 1100px;
     margin: 0 auto 24px;
     display: flex;
     flex-wrap: wrap;
@@ -143,38 +145,27 @@ iframe {
     border: 0;
 }
 
-/* LINKEK */
+/* FELIRATKOZÁS */
 
-.link-section,
 .subscribe {
+    max-width: 850px;
+    margin: 25px auto;
     padding: 20px;
     background: #f5f7fa;
     border-radius: 12px;
     text-align: center;
 }
 
-.link-button,
 .subscribe-button {
     display: inline-block;
     margin: 7px 5px;
     padding: 12px 20px;
     color: white;
+    background: #1a73e8;
     text-decoration: none;
     border-radius: 7px;
     font-weight: bold;
     font-size: 14px;
-}
-
-.link-button {
-    background: #527b9b;
-}
-
-.link-button:hover {
-    background: #365b78;
-}
-
-.subscribe-button {
-    background: #1a73e8;
 }
 
 .subscribe p {
@@ -206,9 +197,13 @@ footer {
 /* MOBIL */
 
 @media (max-width: 600px) {
-    body { padding: 6px; }
+    body {
+        padding: 6px;
+    }
 
-    h1 { font-size: 20px; }
+    h1 {
+        font-size: 20px;
+    }
 
     nav {
         gap: 5px;
@@ -221,19 +216,16 @@ footer {
         font-size: 12px;
     }
 
-    iframe { height: 480px; }
-
-    .news-card { padding: 13px; }
-
-    .link-section,
-    .subscribe {
-        padding: 15px 12px;
+    iframe {
+        height: 480px;
     }
 
-    .link-button {
-        display: block;
-        margin: 9px auto;
-        max-width: 280px;
+    .news-card {
+        padding: 13px;
+    }
+
+    .subscribe {
+        padding: 15px 12px;
     }
 }
 </style>
@@ -250,9 +242,15 @@ A naptár és az információk folyamatosan frissülnek.
 <!-- FELSŐ MENÜ -->
 
 <nav>
+
 <a href="#hirek">📰 Aktuális hírek</a>
+
 <a href="#naptar">📅 Osztály naptára</a>
-<a href="#iskolai-programok">🏫 Iskolai programok</a>
+
+<a href="https://docs.google.com/spreadsheets/d/1qkzrt38n9ThRKJ_3J8yM0hfWPICQHTB3/edit?gid=2132887757#gid=2132887757"
+target="_blank" rel="noopener">
+🏫 Iskolai programok ↗
+</a>
 
 <a href="https://dgyrefisk.tirek.hu/"
 target="_blank" rel="noopener">
@@ -278,41 +276,32 @@ target="_blank" rel="noopener">
 target="_blank" rel="noopener">
 🎮 Matek játék – fejlesztés alatt ↗
 </a>
+
 </nav>
 
 <!-- AKTUÁLIS INFORMÁCIÓK -->
 
 <section id="hirek">
+
 <h2>📰 Aktuális információk</h2>
 
 <div id="news">
 <p class="loading">Az információk betöltése...</p>
 </div>
+
 </section>
 
 <!-- OSZTÁLYNAPTÁR -->
 
 <section id="naptar">
+
 <h2>📅 Osztály programnaptára</h2>
 
 <iframe
 src="https://calendar.google.com/calendar/embed?src=e7546392be9d2abe86635d2c3eaca8e9ac52d6f920d2443850bbd4c32b16d494%40group.calendar.google.com&ctz=Europe%2FBudapest&mode=MONTH&showTitle=0&showNav=1&showDate=1&showTabs=0&showCalendars=0&showTz=0"
 scrolling="no">
 </iframe>
-</section>
 
-<!-- ISKOLAI PROGRAMOK -->
-
-<section id="iskolai-programok" class="link-section">
-<h2>🏫 Iskolai programok</h2>
-
-<p>Az iskola közös programnaptára.</p>
-
-<a class="link-button"
-href="https://docs.google.com/spreadsheets/d/1qkzrt38n9ThRKJ_3J8yM0hfWPICQHTB3/edit?gid=2132887757#gid=2132887757"
-target="_blank" rel="noopener">
-Iskolai programok megtekintése ↗
-</a>
 </section>
 
 <!-- NAPTÁRFELIRATKOZÁS -->
@@ -333,13 +322,16 @@ target="_blank" rel="noopener">
 </a>
 
 <div class="steps">
+
 <strong>Hogyan iratkozhatsz fel?</strong>
+
 <ol>
 <li>Kattints a fenti gombra!</li>
 <li>Jelentkezz be a Google-fiókodba, ha szükséges!</li>
 <li>Erősítsd meg a naptár hozzáadását!</li>
 <li>Ezután a saját naptáradban is követheted az osztály programjait.</li>
 </ol>
+
 </div>
 
 <p class="note">
@@ -360,7 +352,7 @@ Az osztály honlapja
 const sheetUrl =
 "https://docs.google.com/spreadsheets/d/1qrwS_HqohE_7gijUubx63_6dRrPwph_nNkJP0Sy6oT0/gviz/tq?tqx=out:json&sheet=Munkalap1";
 
-/* A SZÖVEGBEN TALÁLHATÓ WEBLINKET KATTINTHATÓVÁ TESZI */
+/* WEBLINKS KATTINTHATÓVÁ ALAKÍTÁSA */
 
 function addLinks(element, text) {
 
@@ -394,6 +386,7 @@ function addLinks(element, text) {
                     element.appendChild(
                         document.createTextNode(ending)
                     );
+
                 } else {
                     element.appendChild(
                         document.createTextNode(part)
@@ -490,6 +483,7 @@ function loadNews() {
     };
 
     const script = document.createElement("script");
+
     script.src = sheetUrl + "&cache=" + Date.now();
 
     script.onerror = function() {
