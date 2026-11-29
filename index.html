@@ -79,45 +79,54 @@ section {
 }
 
 h2 {
-    font-size: 19px;
+    font-size: 20px;
     font-weight: 500;
-    margin: 0 0 14px;
+    margin: 0 0 17px;
 }
 
 /* HÍREK */
 
 .news-card {
-    background: #f3f7fb;
+    background: #f4f8fc;
     border-left: 5px solid #527b9b;
-    border-radius: 9px;
-    padding: 15px 18px;
-    margin-bottom: 12px;
+    border-radius: 12px;
+    padding: 21px 25px;
+    margin-bottom: 17px;
+    box-shadow: 0 2px 9px rgba(40, 75, 105, 0.07);
 }
 
 .news-date {
     color: #527b9b;
     font-size: 13px;
     font-weight: bold;
-    margin-bottom: 7px;
+    letter-spacing: 0.2px;
+    margin-bottom: 9px;
 }
 
 .news-title {
-    font-size: 17px;
+    font-size: 19px;
     font-weight: bold;
-    margin-bottom: 8px;
+    color: #263d52;
+    margin-bottom: 12px;
+    line-height: 1.4;
 }
 
 .news-time {
+    display: table;
     font-size: 13px;
-    color: #666;
-    margin-bottom: 8px;
+    color: #456781;
+    background: #e5eef7;
+    padding: 5px 10px;
+    border-radius: 20px;
+    margin-bottom: 14px;
 }
 
 .news-info {
-    font-size: 14px;
-    line-height: 1.7;
+    font-size: 15px;
+    line-height: 1.8;
     white-space: pre-wrap;
     overflow-wrap: anywhere;
+    color: #39434c;
 }
 
 .news-info a {
@@ -221,7 +230,17 @@ footer {
     }
 
     .news-card {
-        padding: 13px;
+        padding: 16px 15px;
+        border-radius: 10px;
+    }
+
+    .news-title {
+        font-size: 17px;
+    }
+
+    .news-info {
+        font-size: 14px;
+        line-height: 1.75;
     }
 
     .subscribe {
