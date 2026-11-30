@@ -471,16 +471,23 @@ function loadNews() {
 
             const cells = row.c || [];
 
+            // Az üres formázott érték helyett a tényleges cellaértéket olvassuk.
             const getValue = i => {
                 const cell = cells[i];
 
                 if (!cell) return "";
 
-                const value = cell.f ?? cell.v ?? "";
+                let value = cell.f;
 
-                return value === null || value === undefined
-                    ? ""
-                    : String(value).trim();
+                if (value === null || value === undefined || value === "") {
+                    value = cell.v;
+                }
+
+                if (value === null || value === undefined) {
+                    return "";
+                }
+
+                return String(value).trim();
             };
 
             const date = getValue(0);
@@ -488,30 +495,21 @@ function loadNews() {
             const title = getValue(2);
             const info = getValue(3);
 
-            // A fejlécet nem jelenítjük meg hírként.
-            const headerValues = [
-                date.toLowerCase(),
-                time.toLowerCase(),
-                title.toLowerCase(),
-                info.toLowerCase()
-            ];
+            // Fejléc felismerése, ha a Google visszaadja.
+            const isHeader =
+                date.toLowerCase() === "dátum" &&
+                time.toLowerCase() === "óra" &&
+                title.toLowerCase() === "esemény" &&
+                info.toLowerCase() === "információ";
 
-            if (
-                headerValues.includes("dátum") ||
-                headerValues.includes("információ")
-            ) {
-                return;
-            }
+            if (isHeader) return;
 
-            // A teljesen üres sorokat kihagyjuk.
-            if (!date && !time && !title && !info) {
-                return;
-            }
+            // Teljesen üres sorokat kihagyjuk.
+            if (!date && !time && !title && !info) return;
 
             const card = document.createElement("article");
             card.className = "news-card";
 
-            // Dátum csak akkor jelenik meg, ha ki van töltve.
             if (date) {
                 const dateEl = document.createElement("div");
                 dateEl.className = "news-date";
@@ -519,7 +517,6 @@ function loadNews() {
                 card.appendChild(dateEl);
             }
 
-            // Cím csak akkor jelenik meg, ha ki van töltve.
             if (title) {
                 const titleEl = document.createElement("div");
                 titleEl.className = "news-title";
@@ -527,7 +524,6 @@ function loadNews() {
                 card.appendChild(titleEl);
             }
 
-            // Időpont csak akkor jelenik meg, ha van adat.
             if (time) {
                 const timeEl = document.createElement("div");
                 timeEl.className = "news-time";
@@ -535,13 +531,10 @@ function loadNews() {
                 card.appendChild(timeEl);
             }
 
-            // Információ csak akkor jelenik meg, ha van adat.
             if (info) {
                 const infoEl = document.createElement("div");
                 infoEl.className = "news-info";
-
                 addLinks(infoEl, info);
-
                 card.appendChild(infoEl);
             }
 
