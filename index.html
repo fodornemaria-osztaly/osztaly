@@ -374,12 +374,74 @@ A szülők csak megtekinthetik az eseményeket.
 Az osztály honlapja
 </footer>
 
-<!-- GOOGLE TÁBLÁZAT ADATAINAK BETÖLTÉSE -->
+<!-- GOOGLE TÁBLÁZAT CSV ADATAINAK BETÖLTÉSE -->
 
 <script>
 
-const sheetUrl =
-"https://docs.google.com/spreadsheets/d/1qrwS_HqohE_7gijUubx63_6dRrPwph_nNkJP0Sy6oT0/gviz/tq?tqx=out:json&sheet=Munkalap1";
+const csvUrl =
+"https://docs.google.com/spreadsheets/d/e/2PACX-1vTSAEBC8XibfJgoLFvcjLHv2LQxz-0MS8YiROtcYQATZblexUQd-lK5ErJ148BqKIYiS5z3flQMUY7K/pub?gid=0&single=true&output=csv";
+
+/* CSV FELDOLGOZÁSA */
+
+function parseCSV(text) {
+
+    const rows = [];
+    let row = [];
+    let value = "";
+    let insideQuotes = false;
+
+    for (let i = 0; i < text.length; i++) {
+
+        const char = text[i];
+        const next = text[i + 1];
+
+        if (char === '"') {
+
+            if (insideQuotes && next === '"') {
+                value += '"';
+                i++;
+            } else {
+                insideQuotes = !insideQuotes;
+            }
+
+        } else if (char === "," && !insideQuotes) {
+
+            row.push(value);
+            value = "";
+
+        } else if (
+            (char === "\n" || char === "\r") &&
+            !insideQuotes
+        ) {
+
+            if (char === "\r" && next === "\n") {
+                i++;
+            }
+
+            row.push(value);
+
+            if (row.some(cell => cell.trim() !== "")) {
+                rows.push(row);
+            }
+
+            row = [];
+            value = "";
+
+        } else {
+
+            value += char;
+
+        }
+    }
+
+    row.push(value);
+
+    if (row.some(cell => cell.trim() !== "")) {
+        rows.push(row);
+    }
+
+    return rows;
+}
 
 /* WEBLINKS KATTINTHATÓVÁ ALAKÍTÁSA */
 
@@ -400,10 +462,13 @@ function addLinks(element, text) {
             }
 
             try {
+
                 const parsed = new URL(url);
 
-                if (parsed.protocol === "http:" ||
-                    parsed.protocol === "https:") {
+                if (
+                    parsed.protocol === "http:" ||
+                    parsed.protocol === "https:"
+                ) {
 
                     const link = document.createElement("a");
                     link.href = parsed.href;
@@ -417,149 +482,159 @@ function addLinks(element, text) {
                     );
 
                 } else {
+
                     element.appendChild(
                         document.createTextNode(part)
                     );
+
                 }
 
             } catch (error) {
+
                 element.appendChild(
                     document.createTextNode(part)
                 );
+
             }
 
         } else {
+
             element.appendChild(
                 document.createTextNode(part)
             );
+
         }
 
     });
 }
 
-/* HÍREK BETÖLTÉSE */
+/* HÍREK MEGJELENÍTÉSE */
 
-function loadNews() {
+function displayNews(rows) {
 
-    window.google = window.google || {};
+    const container = document.getElementById("news");
+    container.innerHTML = "";
 
-    window.google.visualization =
-        window.google.visualization || {};
+    let displayedCount = 0;
 
-    window.google.visualization.Query =
-        window.google.visualization.Query || {};
+    rows.forEach((row, index) => {
 
-    window.google.visualization.Query.setResponse =
-        function(response) {
+        if (displayedCount >= 10) return;
 
-        const container = document.getElementById("news");
-        container.innerHTML = "";
+        const date = (row[0] || "").trim();
+        const time = (row[1] || "").trim();
+        const title = (row[2] || "").trim();
+        const info = (row[3] || "").trim();
 
-        if (!response.table || !response.table.rows) {
-            container.textContent =
-                "Az információk jelenleg nem érhetők el.";
+        // Fejléc kihagyása.
+        if (
+            date.toLowerCase() === "dátum" ||
+            time.toLowerCase() === "óra" ||
+            title.toLowerCase() === "esemény" ||
+            info.toLowerCase() === "információ"
+        ) {
             return;
         }
 
-        const rows = response.table.rows;
-
-        let displayedCount = 0;
-
-        rows.forEach(row => {
-
-            if (displayedCount >= 10) return;
-
-            const cells = row.c || [];
-
-            // Az üres formázott érték helyett a tényleges cellaértéket olvassuk.
-            const getValue = i => {
-                const cell = cells[i];
-
-                if (!cell) return "";
-
-                let value = cell.f;
-
-                if (value === null || value === undefined || value === "") {
-                    value = cell.v;
-                }
-
-                if (value === null || value === undefined) {
-                    return "";
-                }
-
-                return String(value).trim();
-            };
-
-            const date = getValue(0);
-            const time = getValue(1);
-            const title = getValue(2);
-            const info = getValue(3);
-
-            // Fejléc felismerése, ha a Google visszaadja.
-            const isHeader =
-                date.toLowerCase() === "dátum" &&
-                time.toLowerCase() === "óra" &&
-                title.toLowerCase() === "esemény" &&
-                info.toLowerCase() === "információ";
-
-            if (isHeader) return;
-
-            // Teljesen üres sorokat kihagyjuk.
-            if (!date && !time && !title && !info) return;
-
-            const card = document.createElement("article");
-            card.className = "news-card";
-
-            if (date) {
-                const dateEl = document.createElement("div");
-                dateEl.className = "news-date";
-                dateEl.textContent = date;
-                card.appendChild(dateEl);
-            }
-
-            if (title) {
-                const titleEl = document.createElement("div");
-                titleEl.className = "news-title";
-                titleEl.textContent = title;
-                card.appendChild(titleEl);
-            }
-
-            if (time) {
-                const timeEl = document.createElement("div");
-                timeEl.className = "news-time";
-                timeEl.textContent = "🕒 " + time;
-                card.appendChild(timeEl);
-            }
-
-            if (info) {
-                const infoEl = document.createElement("div");
-                infoEl.className = "news-info";
-                addLinks(infoEl, info);
-                card.appendChild(infoEl);
-            }
-
-            container.appendChild(card);
-            displayedCount++;
-
-        });
-
-        if (displayedCount === 0) {
-            container.textContent =
-                "Jelenleg nincs új információ.";
+        // Teljesen üres sor kihagyása.
+        if (!date && !time && !title && !info) {
+            return;
         }
 
-    };
+        const card = document.createElement("article");
+        card.className = "news-card";
 
-    const script = document.createElement("script");
+        if (date) {
 
-    script.src = sheetUrl + "&cache=" + Date.now();
+            const dateEl = document.createElement("div");
+            dateEl.className = "news-date";
+            dateEl.textContent = date;
+            card.appendChild(dateEl);
 
-    script.onerror = function() {
-        document.getElementById("news").textContent =
+        }
+
+        if (title) {
+
+            const titleEl = document.createElement("div");
+            titleEl.className = "news-title";
+            titleEl.textContent = title;
+            card.appendChild(titleEl);
+
+        }
+
+        if (time) {
+
+            const timeEl = document.createElement("div");
+            timeEl.className = "news-time";
+            timeEl.textContent = "🕒 " + time;
+            card.appendChild(timeEl);
+
+        }
+
+        if (info) {
+
+            const infoEl = document.createElement("div");
+            infoEl.className = "news-info";
+
+            addLinks(infoEl, info);
+
+            card.appendChild(infoEl);
+
+        }
+
+        container.appendChild(card);
+        displayedCount++;
+
+    });
+
+    if (displayedCount === 0) {
+
+        container.textContent =
+            "Jelenleg nincs új információ.";
+
+    }
+
+}
+
+/* ADATOK LETÖLTÉSE */
+
+async function loadNews() {
+
+    const container = document.getElementById("news");
+
+    try {
+
+        const response = await fetch(
+            csvUrl + "&cache=" + Date.now(),
+            { cache: "no-store" }
+        );
+
+        if (!response.ok) {
+            throw new Error("A táblázat nem érhető el.");
+        }
+
+        const csvText = await response.text();
+
+        // UTF-8 BOM eltávolítása, ha van.
+        const cleanText = csvText.replace(/^\uFEFF/, "");
+
+        const rows = parseCSV(cleanText);
+
+        if (!rows.length) {
+            throw new Error("A táblázat üres.");
+        }
+
+        displayNews(rows);
+
+    } catch (error) {
+
+        console.error("Hírbetöltési hiba:", error);
+
+        container.textContent =
             "Az információkat most nem sikerült betölteni. Próbáld meg később!";
-    };
 
-    document.body.appendChild(script);
+    }
+
 }
 
 loadNews();
