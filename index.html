@@ -463,13 +463,24 @@ function loadNews() {
 
         const rows = response.table.rows;
 
-        rows.slice(1).forEach(row => {
+        let displayedCount = 0;
+
+        rows.forEach(row => {
+
+            if (displayedCount >= 10) return;
 
             const cells = row.c || [];
 
             const getValue = i => {
                 const cell = cells[i];
-                return cell ? (cell.f ?? cell.v ?? "") : "";
+
+                if (!cell) return "";
+
+                const value = cell.f ?? cell.v ?? "";
+
+                return value === null || value === undefined
+                    ? ""
+                    : String(value).trim();
             };
 
             const date = getValue(0);
@@ -477,34 +488,69 @@ function loadNews() {
             const title = getValue(2);
             const info = getValue(3);
 
-            if (!date && !time && !title && !info) return;
+            // A fejlécet nem jelenítjük meg hírként.
+            const headerValues = [
+                date.toLowerCase(),
+                time.toLowerCase(),
+                title.toLowerCase(),
+                info.toLowerCase()
+            ];
+
+            if (
+                headerValues.includes("dátum") ||
+                headerValues.includes("információ")
+            ) {
+                return;
+            }
+
+            // A teljesen üres sorokat kihagyjuk.
+            if (!date && !time && !title && !info) {
+                return;
+            }
 
             const card = document.createElement("article");
             card.className = "news-card";
 
-            const dateEl = document.createElement("div");
-            dateEl.className = "news-date";
-            dateEl.textContent = date;
+            // Dátum csak akkor jelenik meg, ha ki van töltve.
+            if (date) {
+                const dateEl = document.createElement("div");
+                dateEl.className = "news-date";
+                dateEl.textContent = date;
+                card.appendChild(dateEl);
+            }
 
-            const titleEl = document.createElement("div");
-            titleEl.className = "news-title";
-            titleEl.textContent = title;
+            // Cím csak akkor jelenik meg, ha ki van töltve.
+            if (title) {
+                const titleEl = document.createElement("div");
+                titleEl.className = "news-title";
+                titleEl.textContent = title;
+                card.appendChild(titleEl);
+            }
 
-            const timeEl = document.createElement("div");
-            timeEl.className = "news-time";
-            timeEl.textContent = time ? "🕒 " + time : "";
+            // Időpont csak akkor jelenik meg, ha van adat.
+            if (time) {
+                const timeEl = document.createElement("div");
+                timeEl.className = "news-time";
+                timeEl.textContent = "🕒 " + time;
+                card.appendChild(timeEl);
+            }
 
-            const infoEl = document.createElement("div");
-            infoEl.className = "news-info";
+            // Információ csak akkor jelenik meg, ha van adat.
+            if (info) {
+                const infoEl = document.createElement("div");
+                infoEl.className = "news-info";
 
-            addLinks(infoEl, info);
+                addLinks(infoEl, info);
 
-            card.append(dateEl, titleEl, timeEl, infoEl);
+                card.appendChild(infoEl);
+            }
+
             container.appendChild(card);
+            displayedCount++;
 
         });
 
-        if (!container.children.length) {
+        if (displayedCount === 0) {
             container.textContent =
                 "Jelenleg nincs új információ.";
         }
